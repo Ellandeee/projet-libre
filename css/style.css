@@ -1,0 +1,230 @@
+/* ==========================================================================
+   PROJET LIBRE · BRUNO MARS EXPERIENCE
+
+   Ordre du fichier :
+     VARIABLES, RESET ET BASE, puis une SECTION par bloc du HTML
+     (navigation, hero, chapitres, albums, dernier-clip, pied-de-page,
+     fiche-entete, fiche-contenu, album-suivant, mini-lecteur).
+
+   Version mobile : les styles de base (maquettes 390 px).
+   Version ordinateur : un seul @media en bas du fichier (maquettes 1440 px).
+
+   RÈGLE D'ÉQUIPE : chacun écrit uniquement entre les marqueurs
+   « SECTION … » et « FIN … » de sa section, aussi dans le @media du bas.
+   Garder une ligne vide entre les blocs et ne pas les déplacer.
+   ========================================================================== */
+
+
+/* ========== VARIABLES (noms identiques aux variables du Figma) ========== */
+:root {
+    /* Couleurs */
+    --blanc: #ffffff;
+    --blanc-casse: #f5f8fb;
+    --encre: #0b2f4a;
+    --vinyle: #161616;
+    --rouge-costume: #c4212f;
+    --rouille: #9c270e;
+    --jaune-soleil: #fbf775;
+    --bleu-scene: #1a7dc1;
+
+    /* Polices */
+    --police-titre: "Titan One", sans-serif;
+    --police-texte: "DM Sans", sans-serif;
+    --police-script: "Mrs Saint Delafield", cursive;
+
+    /* Styles de texte (à utiliser avec font : var(--texte-corps)) */
+    --texte-lead: 400 1.5rem/1.4167 var(--police-texte);
+    --texte-corps: 400 1rem/1.625 var(--police-texte);
+    --texte-bouton: 700 1rem/1.25 var(--police-texte);
+    --texte-titre-carte: 700 1.5rem/1.25 var(--police-texte);
+    --texte-legende: 500 0.875rem/1.4286 var(--police-texte);
+    --texte-date-frise: 700 0.875rem/1.4286 var(--police-texte);
+    --texte-petit: 500 0.8125rem/1.3846 var(--police-texte);
+    --navigation-lien: 400 0.9375rem/1.2 var(--police-titre);
+    --titres-legende: 400 1.125rem/1.15 var(--police-titre);
+    --titres-section: 400 4rem/0.95 var(--police-titre);
+    --titres-geant: 400 9.375rem/0.88 var(--police-titre);
+    --script-petit: 400 4.5rem/0.75 var(--police-script);
+    --script-accent: 400 7.5rem/0.75 var(--police-script);
+
+    /* Espacement des lettres (liés aux styles ci-dessus) */
+    --espacement-navigation: 0.375rem;
+    --espacement-legende: 0.125rem;
+    --espacement-petit: 0.125rem;
+
+    /* Forme et effets */
+    --radius-md: 0.75rem;
+    --ombre-titre: -0.125rem 0.25rem 0 var(--rouille);
+}
+/* ========== FIN VARIABLES ========== */
+
+
+/* ========== RESET ET BASE ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+ul,
+ol {
+    list-style-type: none;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img,
+video {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--blanc-casse);
+    color: var(--encre);
+    font: var(--texte-corps);
+}
+
+:focus-visible {
+    outline: 0.1875rem solid var(--bleu-scene);
+    outline-offset: 0.1875rem;
+}
+/* ========== FIN RESET ET BASE ========== */
+
+
+/* ========== SECTION navigation ========== */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 50;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+/* ========== FIN navigation ========== */
+
+
+/* ========== SECTION hero ========== */
+
+/* ========== FIN hero ========== */
+
+
+/* ========== SECTION chapitres ========== */
+
+/* ========== FIN chapitres ========== */
+
+
+/* ========== SECTION albums ========== */
+
+/* ========== FIN albums ========== */
+
+
+/* ========== SECTION dernier-clip ========== */
+
+/* ========== FIN dernier-clip ========== */
+
+
+/* ========== SECTION pied-de-page ========== */
+
+/* ========== FIN pied-de-page ========== */
+
+
+/* ========== SECTION fiche-entete ========== */
+
+/* ========== FIN fiche-entete ========== */
+
+
+/* ========== SECTION fiche-contenu ========== */
+
+/* ========== FIN fiche-contenu ========== */
+
+
+/* ========== SECTION album-suivant ========== */
+
+/* ========== FIN album-suivant ========== */
+
+
+/* ========== SECTION mini-lecteur ========== */
+
+/* ========== FIN mini-lecteur ========== */
+
+
+/* ==========================================================================
+   VERSION ORDINATEUR : un seul @media, à partir de 769 px
+   (le JS considère « mobile » jusqu'à 768 px : gsap.matchMedia)
+   ========================================================================== */
+@media (min-width: 769px) {
+
+
+    /* ========== SECTION navigation ========== */
+
+    /* ========== FIN navigation ========== */
+
+
+    /* ========== SECTION hero ========== */
+
+    /* ========== FIN hero ========== */
+
+
+    /* ========== SECTION chapitres ========== */
+
+    /* ========== FIN chapitres ========== */
+
+
+    /* ========== SECTION albums ========== */
+
+    /* ========== FIN albums ========== */
+
+
+    /* ========== SECTION dernier-clip ========== */
+
+    /* ========== FIN dernier-clip ========== */
+
+
+    /* ========== SECTION pied-de-page ========== */
+
+    /* ========== FIN pied-de-page ========== */
+
+
+    /* ========== SECTION fiche-entete ========== */
+
+    /* ========== FIN fiche-entete ========== */
+
+
+    /* ========== SECTION fiche-contenu ========== */
+
+    /* ========== FIN fiche-contenu ========== */
+
+
+    /* ========== SECTION album-suivant ========== */
+
+    /* ========== FIN album-suivant ========== */
+
+
+    /* ========== SECTION mini-lecteur ========== */
+
+    /* ========== FIN mini-lecteur ========== */
+
+
+}
