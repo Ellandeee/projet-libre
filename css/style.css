@@ -101,9 +101,31 @@ body {
     font: var(--texte-corps);
 }
 
+.grain{
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    mix-blend-mode: overlay;
+    opacity: 30%;
+    pointer-events: none;
+    
+}
+
 :focus-visible {
     outline: 0.1875rem solid var(--bleu-scene);
     outline-offset: 0.1875rem;
+}
+
+.primary-button{
+    padding: 14px 24px;
+    background-color: var(--blanc-casse);
+    color: var(--encre);
+    font: var(--navigation-lien);
 }
 /* ========== FIN RESET ET BASE ========== */
 
@@ -112,7 +134,7 @@ body {
 header {
     position: fixed;
     top: 0;
-    left: 0;
+    padding: 20px 50px;
     width: 100%;
     z-index: 50;
 }
@@ -122,15 +144,268 @@ nav {
     align-items: center;
     justify-content: space-between;
 }
+
+nav a{
+    font-family: var(--police-titre);
+    font-size: var(--navigation-lien);
+    color: var(--blanc);
+}
 /* ========== FIN navigation ========== */
 
 
 /* ========== SECTION hero ========== */
 
+/* Scène d'accueil : le hero et les chapitres sont l'un sur l'autre et épinglés
+   ensemble (hero.js). Les chapitres restent cachés jusqu'à la fin du rideau noir. */
+.accueil-scene {
+    position: relative;
+    height: 100svh;
+}
+
+.accueil-scene > section {
+    position: absolute;
+    inset: 0;
+}
+
+
+.hero-header {
+    --echelle: min(100vw / 390, 100svh / 844);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: grid;
+    grid-template-rows: auto auto auto;
+    align-content: start;
+    gap: 20px;
+    height: 100svh;
+    padding: calc(96 * var(--echelle)) 20px 0;
+    background: url(../images/chapitres/clouds.webp);
+    background-size: cover;
+
+}
+
+.logo-zone {
+    position: relative;
+    z-index: 1;
+}
+
+.logo {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.hero-desc {
+    position: relative;
+    z-index: 4;
+    max-width: 340px;
+    font: 400 1.25rem/1.4167 var(--police-texte);
+    color: var(--blanc);
+}
+
+/* Bouton « CTA artiste » du Figma */
+.hero-header .primary-button {
+    position: relative;
+    z-index: 4;
+    justify-self: start;
+    background-color: var(--blanc);
+    font: var(--texte-bouton);
+    box-shadow: -2px 4px 0 var(--rouille);
+}
+
+/* La scène a la taille de la photo de Bruno ; le reste se place par rapport à elle.
+   Pas de z-index ici : soleil, Bruno et « experience » se superposent avec le titre. */
+.container-image-hero {
+    position: absolute;
+    right: 0;
+    bottom: calc(-1 * var(--echelle));
+    left: 0;
+    margin-inline: auto;
+    width: calc(300 * var(--echelle));
+    height: calc(375 * var(--echelle));
+    pointer-events: none;
+}
+
+.soleil {
+    position: absolute;
+    z-index: 0;
+    top: calc(30 * var(--echelle));
+    left: calc(-15 * var(--echelle));
+    width: calc(330 * var(--echelle));
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: linear-gradient(180deg, var(--jaune-soleil) 0%, #ff8a05 100%);
+}
+
+.hero-image {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+}
+
+.hero-experience {
+    position: absolute;
+    z-index: 3;
+    top: calc(215 * var(--echelle));
+    left: calc(35 * var(--echelle));
+    width: calc(230 * var(--echelle));
+}
+
+.hero-etoiles {
+    position: absolute;
+    z-index: 3;
+    top: calc(10 * var(--echelle));
+    left: calc(255 * var(--echelle));
+    width: calc(59 * var(--echelle));
+}
+
+/* Étape 4 : panneau noir qui monte quand le hero se termine (nuit.js).
+   Caché tant que le JS ne l'a pas placé sous l'écran. */
+.nuit {
+    position: absolute;
+    z-index: 5;
+    inset: 0;
+    visibility: hidden;
+    background-color: var(--vinyle);
+}
+
 /* ========== FIN hero ========== */
 
 
 /* ========== SECTION chapitres ========== */
+
+.chapitres {
+    z-index: 1;
+    visibility: hidden;
+}
+
+/* La scène est épinglée pendant les 3 chapitres :
+   ligne 1 = les chapitres (empilés dans la même case), ligne 2 = les bandeaux. */
+.chapitres-scene {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);   /* sinon le long texte des bandeaux élargit la grille */
+    grid-template-rows: 1fr auto;
+    height: 100svh;
+    overflow: hidden;
+    background-color: var(--vinyle);
+    color: var(--blanc);
+}
+
+.chapitres-liste {
+    display: grid;
+    grid-area: 1 / 1;
+    overflow: hidden;
+}
+
+/* Maquette mobile : progression à 80 px du haut, titre à 118 px */
+.chapitre {
+    display: grid;
+    grid-area: 1 / 1;
+    grid-template-rows: 6.125rem auto auto;
+    row-gap: 1.25rem;
+    align-content: start;
+    padding: 118px 20px 0;
+}
+
+.chapitre-titre {
+    position: relative;
+    z-index: 1;
+    font: 400 clamp(2.5rem, 14.36vw, 3.5rem)/0.88 var(--police-titre);
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.chapitre-script {
+    position: absolute;
+    top: 0.67em;
+    left: 1.2em;
+    font: 400 1.2857em/0.75 var(--police-script);
+    text-transform: none;
+    color: var(--rouille);
+    rotate: 6deg;
+}
+
+.chapitre-2 .chapitre-script {
+    color: var(--jaune-soleil);
+}
+
+.chapitre-photo {
+    width: 100%;
+    height: clamp(12rem, 39svh, 20.625rem);
+    object-fit: cover;
+}
+
+.chapitre-texte {
+    font: var(--texte-corps);
+}
+
+/* Progression : barre horizontale + « Chapitre 1 sur 3 » */
+.progression {
+    display: grid;
+    grid-area: 1 / 1;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    align-self: start;
+    column-gap: 31px;
+    z-index: 2;
+    margin-top: 80px;
+    padding-inline: 20px;
+}
+
+.progression-piste {
+    height: 4px;
+    border-radius: 2px;
+    background-color: rgb(255 255 255 / 30%);
+}
+
+.progression-avancement {
+    height: 100%;
+    border-radius: inherit;
+    background-color: var(--blanc);
+    transform: scaleX(0.3333);
+    transform-origin: left;
+}
+
+.progression-scroll {
+    display: none;
+}
+
+.progression-compteur {
+    font: var(--texte-petit);
+    letter-spacing: 0.26px;
+}
+
+/* Bandeaux défilants */
+.bandeaux {
+    grid-row: 2;
+}
+
+.bandeau {
+    display: flex;
+    align-items: center;
+    height: 48px;
+    overflow: hidden;
+}
+
+.bandeau-texte {
+    flex-shrink: 0;
+    padding-left: 24px;
+    font: var(--titres-legende);
+    letter-spacing: 0.36px;
+    text-transform: uppercase;
+    white-space: pre;
+}
+
+.bandeau-clair {
+    background-color: var(--blanc-casse);
+    color: var(--rouille);
+}
+
+.bandeau-rouille {
+    background-color: var(--rouille);
+    color: var(--blanc);
+}
 
 /* ========== FIN chapitres ========== */
 
@@ -184,10 +459,134 @@ nav {
 
     /* ========== SECTION hero ========== */
 
+    /* Maquette ordinateur 1440 × 900 : tout est placé par rapport au bas
+       de l'écran, Bruno reste collé en bas même sur un écran plus haut. */
+    .hero-header {
+        --echelle: min(100vw / 1440, 100svh / 900);
+        padding: 0;
+    }
+
+    .logo-zone {
+        position: absolute;
+        right: 0;
+        bottom: calc(223 * var(--echelle));
+        left: 0;
+        margin-inline: auto;
+        width: calc(1134 * var(--echelle));
+    }
+
+    .hero-desc {
+        position: absolute;
+        bottom: calc(98 * var(--echelle));
+        left: calc(32 * var(--echelle));
+        max-width: 380px;
+        font: var(--texte-lead);
+    }
+
+    .hero-header .primary-button {
+        position: absolute;
+        right: calc(97 * var(--echelle));
+        bottom: calc(104 * var(--echelle));
+    }
+
+    .container-image-hero {
+        bottom: calc(-39 * var(--echelle));
+        width: calc(600 * var(--echelle));
+        height: calc(749 * var(--echelle));
+    }
+
+    .soleil {
+        top: calc(60 * var(--echelle));
+        left: calc(-30 * var(--echelle));
+        width: calc(660 * var(--echelle));
+    }
+
+    .hero-experience {
+        top: calc(390 * var(--echelle));
+        left: calc(80 * var(--echelle));
+        width: calc(440 * var(--echelle));
+    }
+
+    .hero-etoiles {
+        top: calc(114 * var(--echelle));
+        left: calc(799 * var(--echelle));
+        width: calc(106 * var(--echelle));
+    }
+
     /* ========== FIN hero ========== */
 
 
     /* ========== SECTION chapitres ========== */
+
+    /* Maquette 1440 × 900 : colonnes marge | retrait du texte | texte | photo (40 %) | barre */
+    .chapitre {
+        grid-template-columns: 2rem 3.4375rem 1fr 40% 5rem;
+        grid-template-rows: auto 1fr auto;
+        row-gap: 0;
+        align-content: stretch;
+        padding: 132px 0 37px;
+    }
+
+    .chapitre-titre {
+        grid-column: 2 / 5;
+        grid-row: 1;
+        font-size: clamp(4.5rem, 10.4vw, 9.375rem);
+    }
+
+    .chapitre-script {
+        top: 0.9em;
+        left: 1.99em;
+        font-size: 0.8em;
+    }
+
+    /* height 0 + min-height 100 % : la photo remplit sa case sans agrandir
+       la grille (sinon, sur un écran peu haut, le texte passait sous les bandeaux) */
+    .chapitre-photo {
+        grid-column: 4;
+        grid-row: 1 / 4;
+        height: 0;
+        min-height: 100%;
+    }
+
+    .chapitre-texte {
+        grid-column: 3;
+        grid-row: 3;
+        max-width: 40rem;
+        margin-right: 3.5rem;
+        font: var(--texte-lead);
+    }
+
+    /* Barre verticale à droite de la photo, « scroll » écrit de haut en bas */
+    .progression {
+        grid-template-columns: 6px auto;
+        align-items: start;
+        align-self: stretch;
+        justify-self: end;
+        column-gap: 10px;
+        margin: 132px 5px 37px 0;
+        padding: 0;
+    }
+
+    .progression-piste {
+        width: 6px;
+        height: 100%;
+        border-radius: 3px;
+    }
+
+    .progression-avancement {
+        transform: scaleY(0.3333);
+        transform-origin: top;
+    }
+
+    .progression-scroll {
+        display: block;
+        font: 400 2.75rem/1 var(--police-titre);
+        writing-mode: vertical-rl;
+    }
+
+    .progression-compteur {
+        display: none;
+    }
 
     /* ========== FIN chapitres ========== */
 

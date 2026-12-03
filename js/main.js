@@ -6,17 +6,14 @@
    ========================================================================== */
 
 import "./gsapSetup.js";
-
-import { initNavigation } from "./navigation.js";
-import { initTransition } from "./transition.js";
 import { initHero } from "./hero.js";
-import { initNuit } from "./nuit.js";
 import { initChapitres } from "./chapitres.js";
-import { initAlbumsGrille } from "./albumsGrille.js";
-import { initDernierClip } from "./dernierClip.js";
-import { initPiedDePage } from "./piedDePage.js";
-import { initFicheAlbum } from "./ficheAlbum.js";
-import { initLecteur } from "./lecteur.js";
+// import { initAlbumsGrille } from "./albumsGrille.js";   (fichier encore vide : décommenter quand la fonction est exportée)
+// import { initDernierClip } from "./dernierClip.js";   (fichier encore vide : décommenter quand la fonction est exportée)
+// import { initPiedDePage } from "./piedDePage.js";   (fichier encore vide : décommenter quand la fonction est exportée)
+// import { initFicheAlbum } from "./ficheAlbum.js";   (fichier encore vide : décommenter quand la fonction est exportée)
+// import { initLecteur } from "./lecteur.js";   (fichier encore vide : décommenter quand la fonction est exportée)
+import { initLogoGravite } from "./logoGravite.js";
 
 const page = document.documentElement.classList;
 
@@ -25,12 +22,9 @@ const page = document.documentElement.classList;
 
 /* ---- PAGE ACCUEIL ---- */
 if (page.contains("page-accueil")) {
-    initHero();
-    initNuit();
-    initChapitres();
-    initAlbumsGrille();
-    initDernierClip();
-    initPiedDePage();
+    initHero();          // étapes 1 à 3 (épingle la scène hero + chapitres)
+    initChapitres();     // étapes 4 à 7 (rideau noir, puis les chapitres déclenchés à 33 % et 66 %)
+    initLogoGravite("#logoZone", "#logo");
 }
 
 
@@ -38,6 +32,4 @@ if (page.contains("page-accueil")) {
 
 /* ---- PAGE FICHE ALBUM ---- */
 if (page.contains("page-album")) {
-    initFicheAlbum();
-    initLecteur();
 }

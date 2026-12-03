@@ -17,3 +17,10 @@ export const CONDITIONS = {
     mobile: "(max-width: 768px)",
     reduceMotion: "(prefers-reduced-motion: reduce)"
 };
+
+/* Scène d'accueil épinglée : nombre d'écrans de défilement par partie
+   (utilisé par hero.js et chapitres.js) */
+export const ECRANS = {
+    hero: 0.7,
+    chapitres: 3
+};
