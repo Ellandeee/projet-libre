@@ -422,6 +422,40 @@ nav a{
 
 /* ========== SECTION pied-de-page ========== */
 
+/* sur téléphone tout est empilé */
+.pied-de-page {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 40px 20px 48px;
+    background: var(--encre);
+    color: var(--blanc);
+    font: var(--texte-petit);
+    letter-spacing: 0.02em;
+    overflow: hidden; /* cache le logo quand il est encore en bas */
+}
+
+.pied-credits {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    opacity: 0.8;
+}
+
+.pied-logo {
+    width: 100%;
+}
+
+.pied-bas {
+    opacity: 0.7;
+}
+
+/* pas de lien GitHub ni de retour à la ligne sur téléphone */
+.pied-github,
+.saut-ordi {
+    display: none;
+}
+
 /* ========== FIN pied-de-page ========== */
 
 
@@ -602,6 +636,32 @@ nav a{
 
 
     /* ========== SECTION pied-de-page ========== */
+
+    .pied-de-page {
+        gap: 40px;
+        padding: 56px 32px 32px;
+    }
+
+    /* crédits sur une ligne : gauche, centre, droite */
+    .pied-credits,
+    .pied-bas {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    .pied-credits p:nth-child(2) {
+        text-align: center;
+    }
+
+    .pied-credits p:nth-child(3) {
+        text-align: right;
+    }
+
+    .pied-github,
+    .saut-ordi {
+        display: inline;
+    }
 
     /* ========== FIN pied-de-page ========== */
 
