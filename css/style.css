@@ -417,6 +417,55 @@ nav a{
 
 /* ========== SECTION dernier-clip ========== */
 
+/* fond rouge, la forme et le titre l'un sur l'autre au centre */
+.dernier-clip {
+    display: grid;
+    place-items: center;
+    height: 600px;
+    padding-top: 48px; /* laisse la place à la nav en haut */
+    background: var(--rouge-costume);
+    overflow: hidden;
+}
+
+.clip-lien {
+    display: grid;
+    place-items: center;
+    width: 100%;
+}
+
+/* la forme et le titre dans la même case de la grille = superposés */
+.clip-forme,
+.clip-titre {
+    grid-area: 1 / 1;
+}
+
+/* la forme noire : un bloc noir découpé avec le SVG de la forme (mask) */
+.clip-forme {
+    width: 90vw;
+    aspect-ratio: 817 / 530;
+    background: black;
+    mask: url("../images/svg/forme-clip.svg") center / 100% 100% no-repeat;
+    -webkit-mask: url("../images/svg/forme-clip.svg") center / 100% 100% no-repeat;
+}
+
+.clip-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.clip-titre {
+    position: relative; /* passe devant la forme */
+    color: var(--blanc);
+    font: 400 2.75rem/1 var(--police-titre);
+    text-transform: uppercase;
+}
+
+/* sur téléphone on affiche le texte, pas le SVG */
+.clip-titre-svg {
+    display: none;
+}
+
 /* ========== FIN dernier-clip ========== */
 
 
@@ -631,6 +680,27 @@ nav a{
 
 
     /* ========== SECTION dernier-clip ========== */
+
+    /* tailles de la maquette 1440 × 900, comme le hero */
+    .dernier-clip {
+        --echelle: min(100vw / 1440, 100svh / 900);
+        height: 100svh;
+        padding-top: calc(52 * var(--echelle));
+    }
+
+    .clip-forme {
+        width: calc(817 * var(--echelle));
+    }
+
+    /* sur ordinateur, le SVG remplace le texte */
+    .clip-titre-texte {
+        display: none;
+    }
+
+    .clip-titre-svg {
+        display: block;
+        width: calc(656 * var(--echelle));
+    }
 
     /* ========== FIN dernier-clip ========== */
 
