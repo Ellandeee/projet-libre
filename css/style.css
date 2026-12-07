@@ -91,8 +91,9 @@ button {
     cursor: pointer;
 }
 
-/* pas de scroll-behavior: smooth ici : ça dérègle ScrollTrigger quand la fenêtre
-   change de taille (écran blanc en remontant après les albums) */
+html {
+    scroll-behavior: smooth;
+}
 
 body {
     background: var(--blanc-casse);
