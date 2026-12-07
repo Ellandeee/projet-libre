@@ -491,6 +491,37 @@ nav a{
     opacity: 0.8;
 }
 
+/* lecteur */
+.albums-lecteur {
+    margin: auto;
+    width: min(92vw, 720px);
+    padding: 48px 12px 12px;
+    border: 0;
+    border-radius: var(--radius-md);
+    background: var(--vinyle);
+    overflow: visible;
+}
+
+.albums-lecteur::backdrop {
+    background: rgb(22 22 22 / 75%);
+}
+
+.albums-lecteur-cadre {
+    display: block;
+    width: 100%;
+    height: min(70svh, 480px);
+    border: 0;
+    border-radius: 8px;
+}
+
+.albums-lecteur-fermer {
+    position: absolute;
+    top: 6px;
+    right: 14px;
+    font: 400 2rem/1 var(--police-titre);
+    color: var(--blanc);
+}
+
 /* ========== FIN albums ========== */
 
 

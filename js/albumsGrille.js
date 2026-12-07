@@ -102,6 +102,37 @@ function createSurvol(tuiles) {
 }
 
 
+// clic : lecteur Deezer
+function createLecteur(section) {
+    const lecteur = section.querySelector(".albums-lecteur");
+    const cadre = lecteur.querySelector(".albums-lecteur-cadre");
+
+    for (let tuile of section.querySelectorAll(".album-tuile")) {
+        tuile.querySelector(".album-lien").addEventListener("click", (e) => {
+            e.preventDefault();
+            cadre.src = `https://widget.deezer.com/widget/dark/album/${tuile.dataset.deezerId}?tracklist=true`;
+            lecteur.showModal();
+            if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                gsap.fromTo(lecteur, { scale: 0.9, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.4, ease: "power3.out" });
+            }
+        });
+    }
+
+    // fermer : bouton, fond, Échap
+    lecteur.querySelector(".albums-lecteur-fermer").addEventListener("click", () => lecteur.close());
+    lecteur.addEventListener("click", (e) => {
+        const zone = lecteur.getBoundingClientRect();
+        const dehors = e.clientX < zone.left || e.clientX > zone.right || e.clientY < zone.top || e.clientY > zone.bottom;
+        if (dehors) {
+            lecteur.close();
+        }
+    });
+    lecteur.addEventListener("close", () => {
+        cadre.src = "";   // coupe le son
+    });
+}
+
+
 // lancement
 export function initAlbumsGrille() {
     const section = document.querySelector(".albums");
@@ -109,6 +140,7 @@ export function initAlbumsGrille() {
         return;
     }
     const tuiles = gsap.utils.toArray(".album-tuile", section);
+    createLecteur(section);
 
     // animations réduites
     mm.add("(prefers-reduced-motion: no-preference)", () => {
