@@ -91,9 +91,8 @@ button {
     cursor: pointer;
 }
 
-html {
-    scroll-behavior: smooth;
-}
+/* pas de scroll-behavior: smooth ici : ça dérègle ScrollTrigger quand la fenêtre
+   change de taille (écran blanc en remontant après les albums) */
 
 body {
     background: var(--blanc-casse);
@@ -527,53 +526,45 @@ nav a{
 
 /* ========== SECTION dernier-clip ========== */
 
-/* fond rouge, la forme et le titre l'un sur l'autre au centre */
+/* la vidéo en bas, la couche rouge au milieu, le titre devant */
 .dernier-clip {
+    position: relative;
     display: grid;
     place-items: center;
-    height: 600px;
+    height: min(600px, 100svh);
     padding-top: 48px; /* laisse la place à la nav en haut */
-    background: var(--rouge-costume);
+    background: var(--rouge-costume); /* le JS reprend cette couleur pour le canvas */
     overflow: hidden;
+    user-select: none; /* pas de texte sélectionné quand on gomme */
+    -webkit-user-select: none;
 }
 
-.clip-lien {
-    display: grid;
-    place-items: center;
+/* la vidéo et la couche rouge remplissent toute la section */
+.clip-video,
+.clip-gomme {
+    position: absolute;
+    inset: 0;
     width: 100%;
-}
-
-/* la forme et le titre dans la même case de la grille = superposés */
-.clip-forme,
-.clip-titre {
-    grid-area: 1 / 1;
-}
-
-/* la forme noire : un bloc noir découpé avec le SVG de la forme (mask) */
-.clip-forme {
-    width: 90vw;
-    aspect-ratio: 817 / 530;
-    background: black;
-    mask: url("../images/svg/forme-clip.svg") center / 100% 100% no-repeat;
-    -webkit-mask: url("../images/svg/forme-clip.svg") center / 100% 100% no-repeat;
+    height: 100%;
 }
 
 .clip-video {
-    width: 100%;
-    height: 100%;
     object-fit: cover;
+    object-position: center 25%; /* garde le panneau TELEPHONE visible sur écran large */
 }
 
 .clip-titre {
-    position: relative; /* passe devant la forme */
-    color: var(--blanc);
-    font: 400 2.75rem/1 var(--police-titre);
-    text-transform: uppercase;
+    position: relative; /* passe devant la couche rouge */
+    width: min(72vw, 420px);
+    pointer-events: none; /* on peut gommer à travers le titre */
 }
 
-/* sur téléphone on affiche le texte, pas le SVG */
-.clip-titre-svg {
-    display: none;
+/* bouton en bas de la section, même style que celui du hero */
+.clip-lien {
+    position: absolute;
+    bottom: 32px;
+    font: var(--texte-bouton);
+    box-shadow: -2px 4px 0 var(--rouille);
 }
 
 /* ========== FIN dernier-clip ========== */
@@ -605,12 +596,22 @@ nav a{
     width: 100%;
 }
 
+/* © à gauche, GitHub à droite (passe en dessous si l'écran est trop petit) */
 .pied-bas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 24px;
     opacity: 0.7;
 }
 
-/* pas de lien GitHub ni de retour à la ligne sur téléphone */
-.pied-github,
+/* zone plus grande, plus facile à toucher au doigt (la marge compense) */
+.pied-github {
+    padding: 12px 0;
+    margin: -12px 0;
+}
+
+/* pas de retour à la ligne forcé sur téléphone */
 .saut-ordi {
     display: none;
 }
@@ -823,18 +824,20 @@ nav a{
         padding-top: calc(52 * var(--echelle));
     }
 
-    .clip-forme {
-        width: calc(817 * var(--echelle));
-    }
-
-    /* sur ordinateur, le SVG remplace le texte */
-    .clip-titre-texte {
-        display: none;
-    }
-
-    .clip-titre-svg {
-        display: block;
+    .clip-titre {
         width: calc(656 * var(--echelle));
+    }
+
+    /* avec une souris : le lien couvre toute la section et devient invisible
+       (une tablette garde le bouton) */
+    @media (hover: hover) and (pointer: fine) {
+        .clip-lien {
+            inset: 0;
+            background: none;
+            box-shadow: none;
+            color: transparent;
+            outline-offset: -8px;
+        }
     }
 
     /* ========== FIN dernier-clip ========== */
@@ -848,9 +851,7 @@ nav a{
     }
 
     /* crédits sur une ligne : gauche, centre, droite */
-    .pied-credits,
-    .pied-bas {
-        display: flex;
+    .pied-credits {
         flex-direction: row;
         justify-content: space-between;
     }
@@ -863,7 +864,6 @@ nav a{
         text-align: right;
     }
 
-    .pied-github,
     .saut-ordi {
         display: inline;
     }

@@ -28,6 +28,7 @@ if (page.contains("page-accueil")) {
     initAlbumsGrille();  // étapes 8 et 9
     initDernierClip();   // étape 10 : dernier clip
     initPiedDePage();    // étape 11 : pied de page
+    initLogoGravite("#piedLogoZone", "#piedLogo"); // même effet que le hero, sur le logo du footer
 }
 
 
