@@ -412,6 +412,85 @@ nav a{
 
 /* ========== SECTION albums ========== */
 
+/* étape 8 : par-dessus le chapitre 3 */
+.albums {
+    position: relative;
+    z-index: 2;
+    margin-top: -100svh;
+    background: var(--blanc);
+}
+
+.albums-contenu {
+    padding: 104px 20px 64px;   /* nav */
+}
+
+/* titre */
+.albums-titre {
+    position: relative;
+    margin-bottom: 64px;
+    color: var(--encre);
+}
+
+.albums-titre-nom {
+    display: block;
+    font: 400 clamp(3.5rem, 19vw, 5.75rem)/0.88 var(--police-titre);
+    text-transform: uppercase;
+}
+
+.albums-titre-script {
+    position: absolute;
+    top: 1.15em;
+    left: 1.4em;
+    font: 400 clamp(2.75rem, 15vw, 3.75rem)/0.75 var(--police-script);
+    color: var(--rouille);
+    white-space: nowrap;
+    rotate: -6deg;
+}
+
+/* grille */
+.albums-grille {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+}
+
+.album-lien {
+    display: block;
+}
+
+/* pochette */
+.album-pochette {
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    background: var(--vinyle);
+}
+
+.album-pochette img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.album-legende {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding-top: 10px;
+}
+
+.album-nom {
+    font: var(--titres-legende);
+    letter-spacing: var(--espacement-legende);
+    text-transform: uppercase;
+}
+
+.album-infos {
+    flex-shrink: 0;
+    font: var(--texte-petit);
+    opacity: 0.8;
+}
+
 /* ========== FIN albums ========== */
 
 
@@ -675,6 +754,31 @@ nav a{
 
 
     /* ========== SECTION albums ========== */
+
+    /* ordi : 2 colonnes */
+    .albums-contenu {
+        padding: 120px 32px 96px;
+    }
+
+    .albums-titre {
+        margin-bottom: 96px;
+    }
+
+    .albums-titre-nom {
+        font-size: clamp(6rem, 14vw, 12.5rem);
+    }
+
+    .albums-titre-script {
+        top: 1.2em;
+        left: 1.9em;
+        font-size: clamp(4.5rem, 8vw, 7.5rem);
+    }
+
+    .albums-grille {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 24px;
+        row-gap: 48px;
+    }
 
     /* ========== FIN albums ========== */
 

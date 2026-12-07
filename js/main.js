@@ -8,7 +8,7 @@
 import "./gsapSetup.js";
 import { initHero } from "./hero.js";
 import { initChapitres } from "./chapitres.js";
-// import { initAlbumsGrille } from "./albumsGrille.js";   (fichier encore vide : décommenter quand la fonction est exportée)
+import { initAlbumsGrille } from "./albumsGrille.js";
 import { initDernierClip } from "./dernierClip.js";
 import { initPiedDePage } from "./piedDePage.js";
 // import { initFicheAlbum } from "./ficheAlbum.js";   (fichier encore vide : décommenter quand la fonction est exportée)
@@ -25,6 +25,7 @@ if (page.contains("page-accueil")) {
     initHero();          // étapes 1 à 3 (épingle la scène hero + chapitres)
     initChapitres();     // étapes 4 à 7 (rideau noir, puis les chapitres déclenchés à 33 % et 66 %)
     initLogoGravite("#logoZone", "#logo");
+    initAlbumsGrille();  // étapes 8 et 9
     initDernierClip();   // étape 10 : dernier clip
     initPiedDePage();    // étape 11 : pied de page
 }
