@@ -9,12 +9,57 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Mrs+Saint+Delafield&family=Titan+One&display=swap">
     <link rel="stylesheet" href="./css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Chango&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Flip.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/MorphSVGPlugin.min.js" defer></script>
     <script type="module" src="./js/main.js"></script>
+    <style>
+:root{--bg:#eef1f5;--card:#fff;--ink:#0e2747;--muted:#5a6b82;--red:#c1202e;--gold:#fcc21b}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1627;--card:#142640;--ink:#eaf0f8;--muted:#9fb0c7}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 14px/1.5 "DM Sans",system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 28px}
+.logo{font:400 22px/.85 Chango,Impact,sans-serif}
+nav a{font-weight:700;font-size:11px;margin-left:24px;color:var(--ink);text-decoration:none}
+main{max-width:980px;margin:0 auto;padding:12px 28px 56px}
+.back{font-size:12px;font-weight:700;color:var(--ink);text-decoration:none}
+.top,.grid{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.top{margin-top:20px;align-items:start}.grid{margin-top:36px}
+h1{font:400 clamp(34px,6vw,45px)/1.05 Chango,Impact,sans-serif;margin:0;text-transform:uppercase}
+.disc{position:relative;height:270px;margin-bottom:22px}
+.vinyl{position:absolute;left:90px;top:0;width:268px;height:268px;border-radius:50%;
+background:radial-gradient(circle,#c1202e 0 17%,#111 18%);box-shadow:0 8px 20px #0004}
+.disc.spin .vinyl{animation:spin 3s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cover{position:absolute;left:0;top:0;width:268px;height:268px;box-shadow:0 8px 24px #0005;overflow:hidden}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.tag{background:var(--red);color:#fff;font-weight:700;font-size:10px;padding:3px 8px;border-radius:2px}
+.meta h2{font-size:17px;margin:12px 0 4px}.meta small{color:var(--muted)}
+.next{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:6px;padding:10px;margin-top:70px;text-decoration:none;color:var(--ink)}
+.next i{width:44px;height:44px;background:#b3261e;border-radius:3px}
+.next small{display:block;color:var(--muted);font-size:10px}.next span{margin-left:auto}
+h3{font-size:16px;margin:0 0 12px}
+ol{list-style:none;margin:0;padding:0}
+.tr{display:grid;grid-template-columns:28px 1fr auto;width:100%;padding:11px 12px;border:0;background:none;color:var(--ink);font:inherit;font-size:12px;text-align:left;cursor:pointer;border-radius:3px}
+.tr:hover{background:var(--card)}
+.tr:focus-visible,.pbtn:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.tr .n{color:var(--muted);font-size:11px}
+.tr[aria-current="true"]{background:var(--red);color:#fff;font-weight:700}
+.tr[aria-current="true"] .n{color:#fff}
+.player{margin-top:26px;background:var(--red);color:#fff;border-radius:6px;padding:10px 14px;display:flex;align-items:center;gap:12px;font-size:11px}
+.thumb{width:38px;height:38px;background:var(--gold);border-radius:3px;flex:none}
+.player .t{min-width:80px}.player small{display:block;opacity:.85}
+.pbtn{background:none;border:0;color:#fff;cursor:pointer;font-size:14px;padding:4px}
+.pbtn.main{width:34px;height:34px;border-radius:50%;background:#fff;color:var(--red);font-size:13px}
+.bar{flex:1;height:3px;background:#ffffff55;border-radius:2px;position:relative;min-width:40px}
+.bar i{position:absolute;inset:0 auto 0 0;background:#fff;border-radius:2px;width:0}
+.spot{display:inline-block;margin-top:14px;font-weight:700;font-size:11px;color:var(--ink)}
+@media (max-width:760px){.top,.grid{grid-template-columns:1fr;gap:24px}.next{margin-top:24px}.player{flex-wrap:wrap}}
+@media (prefers-reduced-motion:reduce){.disc.spin .vinyl{animation:none}}
+</style>
 </head>
 <body>
 <!-- ========== SECTION navigation (barre haute + menu mobile) ========== -->
@@ -29,29 +74,114 @@
 <!-- ========== FIN navigation ========== -->
 
 
-    <main id="content" class="fiche">
+<main>
+  <a class="back" href="#">← Retour à la bibliothèque</a>
+  <div class="top">
+    <h1>Doo-Wops &amp; Hooligans</h1>
+    <p>Le premier album de Bruno Mars mélange pop, reggae et soul des années 50. Les ballades Just the Way You Are et Grenade, toutes deux numéro 1 aux États-Unis, côtoient des titres plus légers comme The Lazy Song.</p>
+  </div>
 
-        <!-- ========== SECTION fiche-entete (retour, titre, pochette + vinyle, infos) ========== -->
-      
-        <!-- ========== FIN fiche-entete ========== -->
+  <div class="grid">
+    <section>
+      <div class="disc" id="disc">
+        <div class="vinyl"></div>
+        <div class="cover">
+            <img src="doo-wops.jpg" alt="Pochette de l’album Doo-Wops & Hooligans">
+        </div>
+      </div>
+      <div class="meta">
+        <span class="tag">Album, 2010</span>
+        <h2>Bruno Mars, 10 titres, 35 min</h2>
+        <small>Sortie le 4 octobre 2010 chez Atlantic</small>
+      </div>
+      <a class="next" href="#"><i></i><div><small>Album suivant</small><b>Unorthodox Jukebox</b></div><span>›</span></a>
+    </section>
 
+    <section>
+      <h3>Titres</h3>
+      <ol id="list"></ol>
+      <div class="player">
+        <div class="thumb"></div>
+        <div class="t"><b id="pt">Choisis un titre</b><small>Extrait de 30 s</small></div>
+        <button class="pbtn" id="prev" aria-label="Précédent">⏮</button>
+        <button class="pbtn main" id="pp" aria-label="Lecture / pause">▶</button>
+        <button class="pbtn" id="nxt" aria-label="Suivant">⏭</button>
+        <span id="cur">0:00</span><div class="bar"><i id="fill"></i></div><span>0:30</span>
+        <button class="pbtn" id="mute" aria-label="Son">🔊</button>
+      </div>
+      <a class="spot" href="https://open.spotify.com" target="_blank" rel="noopener">Écouter l’album complet sur Spotify ↗</a>
+    </section>
+  </div>
+</main>
 
-        <!-- ========== SECTION fiche-contenu (description, liste des titres, lecteur, lien Spotify) ========== -->
-       
-        <!-- ========== FIN fiche-contenu ========== -->
+<script>
+const titres = [["Grenade","3:42"],["Just the Way You Are","3:40"],["Our First Time","4:03"],["Runaway Baby","2:28"],["The Lazy Song","3:15"],["Marry You","3:50"],["Talking to the Moon","3:37"],["Liquor Store Blues (feat. Damian Marley)","3:49"],["Count on Me","3:17"],["The Other Side (feat. CeeLo Green & B.o.B)","3:47"]];
 
+const $ = id => document.getElementById(id);
+const audio = new Audio();
+let index = -1;
 
-        <!-- ========== SECTION album-suivant ========== -->
-       
-        <!-- ========== FIN album-suivant ========== -->
+// --- Liste des titres ---
+titres.forEach(([nom, duree], i) => {
+  const li = document.createElement("li");
+  li.innerHTML = '<button class="tr"><span class="n"></span><span></span><span></span></button>';
+  const b = li.firstChild;
+  b.children[1].textContent = nom;
+  b.children[2].textContent = duree;
+  b.onclick = () => jouer(i);
+  $("list").appendChild(li);
+});
 
-    </main>
+// --- Appel à Deezer (JSONP) ---
+function deezer(url, rappel) {
+  const nom = "dz" + Date.now();
+  const s = document.createElement("script");
+  window[nom] = d => { rappel(d); s.remove(); delete window[nom]; };
+  s.onerror = () => rappel(null);
+  s.src = url + "&output=jsonp&callback=" + nom;
+  document.body.appendChild(s);
+}
 
+// --- Lecture d'un titre : on cherche l'extrait au moment du clic ---
+function jouer(i) {
+  index = i;
+  const nom = titres[i][0].split(" (")[0];
+  $("pt").textContent = nom;
+  afficher();
+  const q = encodeURIComponent('artist:"bruno mars" track:"' + nom + '"');
+  deezer("https://api.deezer.com/search?q=" + q + "&limit=1", d => {
+    if (index !== i) return;                       // l'utilisateur a changé de titre entre-temps
+    if (!d || !d.data || !d.data.length) { $("pt").textContent = nom + " (extrait introuvable)"; return; }
+    audio.src = d.data[0].preview;
+    audio.play();
+  });
+}
 
-    <!-- ========== SECTION mini-lecteur (carte D : monte du bas au clic sur « Écouter ») ========== -->
-   
-    <!-- ========== FIN mini-lecteur ========== -->
+// --- Affichage : liste, bouton lecture, disque ---
+function afficher() {
+  document.querySelectorAll(".tr").forEach((b, i) => {
+    const actif = i === index;
+    b.setAttribute("aria-current", actif);
+    b.children[0].textContent = actif && !audio.paused ? "▶" : String(i + 1).padStart(2, "0");
+  });
+  $("pp").textContent = audio.paused ? "▶" : "❚❚";
+  $("disc").classList.toggle("spin", !audio.paused);
+}
 
+audio.onplay = audio.onpause = afficher;
+audio.onended = () => jouer((index + 1) % titres.length);
+audio.ontimeupdate = () => {
+  $("fill").style.width = (audio.currentTime / 30 * 100) + "%";
+  $("cur").textContent = "0:" + String(Math.floor(audio.currentTime)).padStart(2, "0");
+};
 
+// --- Boutons du lecteur ---
+$("pp").onclick = () => index < 0 ? jouer(0) : (audio.paused ? audio.play() : audio.pause());
+$("prev").onclick = () => jouer((index + titres.length - 1) % titres.length);
+$("nxt").onclick = () => jouer((index + 1) % titres.length);
+$("mute").onclick = () => { audio.muted = !audio.muted; $("mute").textContent = audio.muted ? "🔇" : "🔊"; };
+
+afficher();
+</script>
 </body>
 </html>
