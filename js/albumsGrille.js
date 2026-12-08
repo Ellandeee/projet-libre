@@ -140,7 +140,7 @@ export function initAlbumsGrille() {
         return;
     }
     const tuiles = gsap.utils.toArray(".album-tuile", section);
-    createLecteur(section);
+    //createLecteur(section);//
 
     // animations réduites
     mm.add("(prefers-reduced-motion: no-preference)", () => {
