@@ -295,17 +295,20 @@ nav a{
 .chapitres-liste {
     display: grid;
     grid-area: 1 / 1;
+    grid-template-rows: minmax(0, 1fr);   /* les chapitres ne dépassent jamais la hauteur dispo */
     overflow: hidden;
 }
 
-/* Maquette mobile : progression à 80 px du haut, titre à 118 px */
+/* Maquette mobile : progression à 80 px du haut, titre à 118 px.
+   Le texte est prioritaire : la photo prend seulement la place qui reste
+   (330 px max), elle rétrécit sur les petits écrans. */
 .chapitre {
     display: grid;
     grid-area: 1 / 1;
-    grid-template-rows: 6.125rem auto auto;
+    grid-template-rows: 6.125rem minmax(0, 20.625rem) auto;
     row-gap: 1.25rem;
     align-content: start;
-    padding: 118px 20px 0;
+    padding: 118px 20px 16px;
 }
 
 .chapitre-titre {
@@ -332,7 +335,8 @@ nav a{
 
 .chapitre-photo {
     width: 100%;
-    height: clamp(12rem, 39svh, 20.625rem);
+    height: 0;
+    min-height: 100%;   /* remplit sa case sans l'agrandir (comme sur ordi) */
     object-fit: cover;
 }
 
@@ -381,18 +385,20 @@ nav a{
     grid-row: 2;
 }
 
+/* mobile : bandeaux plus fins pour laisser la place au texte */
 .bandeau {
     display: flex;
     align-items: center;
-    height: 48px;
+    height: 32px;
     overflow: hidden;
 }
 
 .bandeau-texte {
     flex-shrink: 0;
-    padding-left: 24px;
+    padding-left: 16px;
     font: var(--titres-legende);
-    letter-spacing: 0.36px;
+    font-size: 0.8125rem;
+    letter-spacing: 0.26px;
     text-transform: uppercase;
     white-space: pre;
 }
@@ -1054,6 +1060,17 @@ nav a{
 
     .progression-compteur {
         display: none;
+    }
+
+    /* bandeaux : taille de la maquette ordi */
+    .bandeau {
+        height: 48px;
+    }
+
+    .bandeau-texte {
+        padding-left: 24px;
+        font-size: 1.125rem;
+        letter-spacing: 0.36px;
     }
 
     /* ========== FIN chapitres ========== */
