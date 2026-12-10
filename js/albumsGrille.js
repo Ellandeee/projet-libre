@@ -1,4 +1,3 @@
-console.log("albumsGrille v2 chargé");
 /* albumsGrille.js : étapes 8 et 9 */
 
 import { mm } from "./gsapSetup.js";
