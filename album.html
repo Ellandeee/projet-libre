@@ -45,6 +45,7 @@ ol{list-style:none;margin:0;padding:0}
 .tr .n{color:var(--muted);font-size:11px}
 .tr[aria-current="true"]{background:var(--red);color:#fff;font-weight:700}
 .tr[aria-current="true"] .n{color:#fff}
+.description{margin:14px 0 0;max-width:46ch;color:var(--ink)}
 .player{margin-top:26px;background:var(--red);color:#fff;border-radius:6px;padding:10px 14px;display:flex;align-items:center;gap:12px;font-size:11px}
 .thumb{width:38px;height:38px;background:var(--gold);border-radius:3px;flex:none;object-fit:cover}
 .player .t{min-width:80px}.player small{display:block;opacity:.85}
@@ -125,6 +126,17 @@ function deezer(url, rappel) {
   document.body.appendChild(s);
 }
 
+const descriptions = {
+  665788: "Le premier album de Bruno Mars mélange pop, reggae et soul des années 50. Les ballades Just the Way You Are et Grenade, toutes deux numéro 1 aux États-Unis, côtoient des titres plus légers comme The Lazy Song.",
+  6157080: "Pour son deuxième album, Bruno Mars se tourne vers le funk, le rock et la pop des années 80. Locked Out of Heaven et la ballade When I Was Your Man, deux numéros 1 aux États-Unis, en sont les moments forts.",
+  14581500: "Un album court et très rythmé, inspiré du funk et du R&B des années 80 et 90. Le morceau-titre 24K Magic, That’s What I Like et Versace on the Floor en font un disque pensé pour danser.",
+  298400782: "Le duo Silk Sonic, formé par Bruno Mars et Anderson .Paak, signe un hommage à la soul des années 70. Leave the Door Open, Skate et Smokin Out the Window font vivre ce son chaleureux et élégant.",
+  927507111: "Dix ans après 24K Magic, Bruno Mars revient avec son quatrième album solo, sorti le 27 février 2026. Il y mêle pop rétro, groove et déclarations d’amour, autour de I Just Might, Risk It All et Dance With Me.",
+  1111337932: "Dance With Me est le titre qui referme l’album The Romantic : une ballade douce, portée par une guitare entêtante, qui évoque un slow de fin de soirée.",
+  978722961: "Lo Arriesgo Todo est la version en espagnol de Risk It All, chanson d’amour au son de mariachi tirée de l’album The Romantic.",
+  893791002: "I Just Might ouvre le retour de Bruno Mars en 2026. Ce titre funk et disco aux accents des années 70 est devenu son 10e numéro 1 au Billboard Hot 100, un record pour un début direct à la première place."
+};
+
 function erreur(message) {
   $("titre").textContent = message;
   $("contenu").hidden = true;
@@ -157,6 +169,10 @@ function remplir(a, pistes) {
   $("infos").textContent = a.artist.name + ", " + a.nb_tracks + " titres, " + Math.round(a.duration / 60) + " min";
   const date = new Date(a.release_date).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
   $("sortie").textContent = "Sortie le " + date + (a.label ? " chez " + a.label : "");
+
+  const texte = descriptions[id];
+  $("description").textContent = texte || "";
+  $("description").hidden = !texte;
 
   const img = document.createElement("img");
   img.src = a.cover_xl || a.cover_big;
