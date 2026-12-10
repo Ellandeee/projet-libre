@@ -622,297 +622,20 @@ nav a{
 
 /* ========== SECTION fiche-entete ========== */
 
-/* l'attribut hidden doit toujours cacher, même sur un élément avec display */
-.fiche [hidden] {
-    display: none !important;
-}
-
-/* le header du site est fixe et blanc : sur la fiche il redevient normal */
-.fiche header {
-    position: static;
-    padding: 20px;
-}
-
-.fiche nav a {
-    font: 400 0.75rem/1.2 var(--police-titre);
-    letter-spacing: 0.2em;
-    color: var(--encre);
-}
-
-.fiche nav a + a {
-    margin-left: 24px;
-}
-
-.fiche-logo {
-    font: 400 1.4rem/0.85 var(--police-titre);
-    text-transform: uppercase;
-}
-
-.fiche-page {
-    max-width: 61rem;
-    margin: 0 auto;
-    padding: 12px 20px 64px;
-}
-
-.fiche-retour {
-    display: inline-block;
-    padding: 8px 0;
-    font: var(--texte-bouton);
-    font-size: 0.75rem;
-}
-
-.fiche-titre {
-    margin-top: 16px;
-    font: 400 clamp(2.25rem, 9vw, 3.25rem)/1.05 var(--police-titre);
-    text-transform: uppercase;
-    overflow-wrap: anywhere;
-}
-
 /* ========== FIN fiche-entete ========== */
 
 
 /* ========== SECTION fiche-contenu ========== */
-
-.fiche-contenu {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
-    margin-top: 24px;
-}
-
-/* pochette + vinyle */
-.fiche-disque {
-    position: relative;
-    width: min(100%, 23rem);
-    aspect-ratio: 1.35 / 1;
-    margin-bottom: 20px;
-}
-
-.fiche-pochette {
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: 1;
-    width: 74%;
-    aspect-ratio: 1;
-    overflow: hidden;
-    background: var(--jaune-soleil);
-    box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 35%);
-}
-
-.fiche-pochette img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.fiche-vinyle {
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 74%;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: radial-gradient(circle, var(--rouge-costume) 0 17%, var(--vinyle) 18%);
-    box-shadow: 0 0.5rem 1.25rem rgb(0 0 0 / 25%);
-}
-
-.fiche-vinyle::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background: repeating-radial-gradient(circle, transparent 0 3px, rgb(255 255 255 / 5%) 3px 4px);
-}
-
-/* le disque tourne quand la musique joue (classe ajoutée par le JS) */
-.fiche-disque.tourne .fiche-vinyle {
-    animation: fiche-tourne 3s linear infinite;
-}
-
-@keyframes fiche-tourne {
-    to { transform: rotate(360deg); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .fiche-disque.tourne .fiche-vinyle {
-        animation: none;
-    }
-}
-
-/* infos */
-.fiche-etiquette {
-    display: inline-block;
-    padding: 3px 8px;
-    border-radius: 2px;
-    background: var(--rouge-costume);
-    color: var(--blanc);
-    font: 700 0.625rem/1.4 var(--police-texte);
-}
-
-.fiche-infos {
-    margin: 12px 0 4px;
-    font: 700 1.0625rem/1.3 var(--police-texte);
-}
-
-.fiche-sortie {
-    display: block;
-    font: var(--texte-petit);
-    opacity: 0.8;
-}
-
-.fiche-description {
-    margin-top: 14px;
-    max-width: 46ch;
-}
-
-/* liste des titres */
-.fiche-titres-titre {
-    margin-bottom: 12px;
-    font: 400 1.125rem/1.15 var(--police-titre);
-    letter-spacing: var(--espacement-legende);
-}
-
-.fiche-piste {
-    display: grid;
-    grid-template-columns: 28px 1fr auto;
-    width: 100%;
-    padding: 11px 12px;
-    border-radius: 3px;
-    font: var(--texte-legende);
-    text-align: left;
-    transition: background 0.15s;
-}
-
-.fiche-piste:hover {
-    background: var(--blanc);
-}
-
-.fiche-piste-num {
-    font: var(--texte-petit);
-    opacity: 0.7;
-}
-
-.fiche-piste[aria-current="true"] {
-    background: var(--rouge-costume);
-    color: var(--blanc);
-    font-weight: 700;
-}
-
-.fiche-piste[aria-current="true"] .fiche-piste-num {
-    opacity: 1;
-}
-
-.fiche-spotify {
-    display: inline-block;
-    margin-top: 14px;
-    font: var(--texte-petit);
-    font-weight: 700;
-}
 
 /* ========== FIN fiche-contenu ========== */
 
 
 /* ========== SECTION album-suivant ========== */
 
-.album-suivant {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-top: 8px;
-    padding: 10px;
-    border-radius: 6px;
-    background: var(--blanc);
-}
-
-.album-suivant img {
-    width: 44px;
-    height: 44px;
-    border-radius: 3px;
-    object-fit: cover;
-}
-
-.album-suivant small {
-    display: block;
-    font: var(--texte-petit);
-    opacity: 0.7;
-}
-
-.album-suivant b {
-    font: var(--texte-legende);
-    font-weight: 700;
-}
-
-.album-suivant-fleche {
-    margin-left: auto;
-}
-
 /* ========== FIN album-suivant ========== */
 
 
 /* ========== SECTION mini-lecteur ========== */
-
-.mini-lecteur {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 12px;
-    margin-top: 24px;
-    padding: 10px 14px;
-    border-radius: 6px;
-    background: var(--rouge-costume);
-    color: var(--blanc);
-    font: var(--texte-petit);
-}
-
-.mini-lecteur-vignette {
-    width: 38px;
-    height: 38px;
-    flex: none;
-    border-radius: 3px;
-    background: var(--jaune-soleil);
-    object-fit: cover;
-}
-
-.mini-lecteur-titre {
-    min-width: 80px;
-}
-
-.mini-lecteur-titre small {
-    display: block;
-    opacity: 0.85;
-}
-
-.mini-lecteur-bouton {
-    padding: 4px;
-    font-size: 0.875rem;
-}
-
-.mini-lecteur-play {
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    background: var(--blanc);
-    color: var(--rouge-costume);
-    font-size: 0.8125rem;
-}
-
-.mini-lecteur-barre {
-    position: relative;
-    flex: 1;
-    min-width: 40px;
-    height: 3px;
-    border-radius: 2px;
-    background: rgb(255 255 255 / 35%);
-}
-
-.mini-lecteur-barre i {
-    position: absolute;
-    inset: 0 auto 0 0;
-    width: 0;
-    border-radius: 2px;
-    background: var(--blanc);
-}
 
 /* ========== FIN mini-lecteur ========== */
 
@@ -1151,33 +874,15 @@ nav a{
 
     /* ========== SECTION fiche-entete ========== */
 
-    .fiche header {
-        padding: 20px 50px;
-    }
-
-    .fiche-page {
-        padding: 12px 32px 96px;
-    }
-
     /* ========== FIN fiche-entete ========== */
 
 
     /* ========== SECTION fiche-contenu ========== */
 
-    .fiche-contenu {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 48px;
-        margin-top: 32px;
-    }
-
     /* ========== FIN fiche-contenu ========== */
 
 
     /* ========== SECTION album-suivant ========== */
-
-    .album-suivant {
-        margin-top: 64px;
-    }
 
     /* ========== FIN album-suivant ========== */
 
