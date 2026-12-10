@@ -22,5 +22,6 @@ export const CONDITIONS = {
    (utilisé par hero.js et chapitres.js) */
 export const ECRANS = {
     hero: 0.7,
-    chapitres: 3
+    chapitres: 3,
+    albums: 1   // la carte albums grandit par-dessus le chapitre 3, après la fin des chapitres
 };

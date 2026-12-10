@@ -150,6 +150,7 @@ nav a{
     font-size: var(--navigation-lien);
     color: var(--blanc);
 }
+
 /* ========== FIN navigation ========== */
 
 
@@ -205,13 +206,12 @@ nav a{
 }
 
 /* Bouton « CTA artiste » du Figma */
-.hero-header .primary-button {
+.hero-header .defile {
     position: relative;
     z-index: 4;
     justify-self: start;
-    background-color: var(--blanc);
-    font: var(--texte-bouton);
-    box-shadow: -2px 4px 0 var(--rouille);
+    font: var(--texte-titre-carte);
+    color: var(--blanc);
 }
 
 /* La scène a la taille de la photo de Bruno ; le reste se place par rapport à elle.
@@ -622,20 +622,293 @@ nav a{
 
 /* ========== SECTION fiche-entete ========== */
 
+/* page album.html (classe « page-album » sur <html>) : couleurs propres à la fiche */
+.page-album {
+    --card: #fff;
+    --ink: #0e2747;
+    --muted: #5a6b82;
+    --red: #c1202e;
+    --gold: #fcc21b;
+}
+
+/* .grid est en display grid : sans ça, l'attribut hidden ne cache rien */
+.page-album [hidden] {
+    display: none !important;
+}
+
+.page-album main {
+    max-width: 980px;
+    margin: 100px auto 0;
+    padding: 12px 28px 56px;
+}
+
+/* lien retour */
+.back {
+    position: relative;
+    z-index: 50;
+    display: inline-block;
+    padding: 8px 0;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.top {
+    margin-top: 20px;
+}
+
+.page-album h1 {
+    margin: 0;
+    font: 400 clamp(34px, 6vw, 52px)/1.05 Chango, Impact, sans-serif;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+}
+
+/* mobile : une colonne */
+.grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-top: 28px;
+}
+
 /* ========== FIN fiche-entete ========== */
 
 
 /* ========== SECTION fiche-contenu ========== */
+
+/* vinyle + pochette */
+.disc {
+    position: relative;
+    height: 270px;
+    margin-bottom: 22px;
+}
+
+.vinyl {
+    position: absolute;
+    left: 90px;
+    top: 0;
+    width: 268px;
+    height: 268px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #c1202e 0 17%, #111 18%);
+    box-shadow: 0 8px 20px #0004;
+}
+
+/* le vinyle tourne pendant la lecture (classe ajoutée en JS) */
+.disc.spin .vinyl {
+    animation: spin 3s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.cover {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 268px;
+    height: 268px;
+    background: var(--gold);
+    box-shadow: 0 8px 24px #0005;
+    overflow: hidden;
+}
+
+.cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* infos */
+.tag {
+    padding: 3px 8px;
+    border-radius: 2px;
+    background: var(--red);
+    color: #fff;
+    font-weight: 700;
+    font-size: 10px;
+}
+
+.meta h2 {
+    margin: 12px 0 4px;
+    font-size: 17px;
+}
+
+.meta small {
+    color: var(--muted);
+}
+
+.description {
+    margin: 14px 0 0;
+    max-width: 46ch;
+    color: var(--ink);
+}
+
+/* liste des titres */
+.page-album h3 {
+    margin: 0 0 12px;
+    font-size: 16px;
+}
+
+.page-album ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tr {
+    display: grid;
+    grid-template-columns: 28px 1fr auto;
+    width: 100%;
+    padding: 11px 12px;
+    border: 0;
+    border-radius: 3px;
+    background: none;
+    color: var(--ink);
+    font: inherit;
+    font-size: 12px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.tr:hover {
+    background: var(--card);
+}
+
+.tr:focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 2px;
+}
+
+.tr .n {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* titre en cours */
+.tr[aria-current="true"] {
+    background: var(--red);
+    color: #fff;
+    font-weight: 700;
+}
+
+.tr[aria-current="true"] .n {
+    color: #fff;
+}
+
+.spot {
+    display: inline-block;
+    margin-top: 14px;
+    font-weight: 700;
+    font-size: 11px;
+    color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .disc.spin .vinyl {
+        animation: none;
+    }
+}
 
 /* ========== FIN fiche-contenu ========== */
 
 
 /* ========== SECTION album-suivant ========== */
 
+.next {
+    margin-top: 24px;
+}
+
+.next:focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 2px;
+}
+
 /* ========== FIN album-suivant ========== */
 
 
 /* ========== SECTION mini-lecteur ========== */
+
+/* barre de lecture rouge (extraits de 30 s) */
+.player {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 26px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    background: var(--red);
+    color: #fff;
+    font-size: 11px;
+}
+
+.thumb {
+    flex: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 3px;
+    background: var(--gold);
+    object-fit: cover;
+}
+
+.player .t {
+    min-width: 80px;
+}
+
+.player small {
+    display: block;
+    opacity: 0.85;
+}
+
+/* boutons */
+.pbtn {
+    padding: 4px;
+    border: 0;
+    background: none;
+    color: #fff;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.pbtn.main {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--red);
+    font-size: 13px;
+}
+
+.pbtn:focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 2px;
+}
+
+/* progression */
+.bar {
+    position: relative;
+    flex: 1;
+    min-width: 40px;
+    height: 3px;
+    border-radius: 2px;
+    background: #ffffff55;
+}
+
+.bar i {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 0;
+    border-radius: 2px;
+    background: #fff;
+}
 
 /* ========== FIN mini-lecteur ========== */
 
@@ -678,7 +951,7 @@ nav a{
         font: var(--texte-lead);
     }
 
-    .hero-header .primary-button {
+    .hero-header .defile {
         position: absolute;
         right: calc(97 * var(--echelle));
         bottom: calc(104 * var(--echelle));
@@ -874,6 +1147,12 @@ nav a{
 
     /* ========== SECTION fiche-entete ========== */
 
+    /* ordi : pochette à gauche, titres à droite */
+    .grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 48px;
+    }
+
     /* ========== FIN fiche-entete ========== */
 
 
@@ -884,10 +1163,18 @@ nav a{
 
     /* ========== SECTION album-suivant ========== */
 
+    .next {
+        margin-top: 0;
+    }
+
     /* ========== FIN album-suivant ========== */
 
 
     /* ========== SECTION mini-lecteur ========== */
+
+    .player {
+        flex-wrap: nowrap;
+    }
 
     /* ========== FIN mini-lecteur ========== */
 

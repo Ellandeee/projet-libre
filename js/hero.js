@@ -8,7 +8,9 @@
    Étape 3 · Le soleil envahit l'écran : suite de la même timeline.
 
    Le hero et les chapitres sont superposés dans la même scène,
-   épinglée pendant ECRANS.hero + ECRANS.chapitres écrans (gsapSetup.js).
+   épinglée pendant ECRANS.hero + ECRANS.chapitres + ECRANS.albums écrans
+   (gsapSetup.js) : le dernier écran laisse la carte albums s'ouvrir
+   par-dessus le chapitre 3, une fois les chapitres terminés.
    La suite (rideau noir, chapitres) est dans nuit.js et chapitres.js.
 
    Sur téléphone : intro raccourcie à 1,2 s, le texte et le bouton
@@ -129,7 +131,7 @@ export function initHero() {
         titre: hero.querySelector(".logo-zone"),
         logo: hero.querySelector(".logo"),
         texte: hero.querySelector(".hero-desc"),
-        bouton: hero.querySelector(".primary-button"),
+        bouton: hero.querySelector(".defile"),
         soleil: hero.querySelector(".soleil"),
         bruno: hero.querySelector(".hero-image"),
         experience: hero.querySelector(".hero-experience"),
@@ -140,11 +142,11 @@ export function initHero() {
     history.scrollRestoration = "manual";
     window.scrollTo(0, 0);
 
-    // la scène (hero + chapitres) reste épinglée pendant les deux parties
+    // la scène (hero + chapitres) reste épinglée, plus un écran pour l'ouverture des albums
     ScrollTrigger.create({
         trigger: scene,
         start: "top top",
-        end: `+=${(ECRANS.hero + ECRANS.chapitres) * 100}%`,
+        end: `+=${(ECRANS.hero + ECRANS.chapitres + ECRANS.albums) * 100}%`,
         pin: true
     });
 
