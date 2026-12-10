@@ -20,7 +20,7 @@
 </head>
 <body>
 
-<!-- ========== SECTION navigation (barre haute + menu mobile) ========== -->
+<!-- ========== SECTION navigation ========== -->
     <header id="header" class="site-header">
         <nav class="nav" aria-label="Navigation principale">
             <a class="nav__logo" href="./index.html">
@@ -47,7 +47,6 @@
         <small id="sortie"></small>
 <p class="description" id="description" hidden></p>
       </div>
-      <a class="next" id="suivant" hidden><img id="suivant-img" alt=""><div><small>Album suivant</small><b id="suivant-titre"></b></div><span>›</span></a>
     </section>
 
     <section>
@@ -75,7 +74,7 @@ let index = -1;
 
 const minutes = s => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
 
-// --- Appel à Deezer (JSONP) ---
+// --- Appel Deezer (JSONP) ---
 function deezer(url, rappel) {
   const nom = "dz" + Date.now() + Math.floor(Math.random() * 1e6);
   const s = document.createElement("script");
@@ -101,7 +100,6 @@ function erreur(message) {
   $("contenu").hidden = true;
 }
 
-// --- 1. On lit l'ID (et éventuellement l'album suivant) dans l'adresse ---
 const params = new URLSearchParams(location.search);
 const id = params.get("id");
 const idSuivant = params.get("suivant");
@@ -111,7 +109,6 @@ $("back").onclick = e => { e.preventDefault(); history.back(); };
 if (!id) {
   erreur("Aucun album choisi (ajoute ?id=… à l’adresse)");
 } else {
-  // --- 2. On récupère l'album, puis ses titres ---
   deezer("https://api.deezer.com/album/" + encodeURIComponent(id), album => {
     if (!album || album.error) return erreur("Album introuvable");
     deezer("https://api.deezer.com/album/" + encodeURIComponent(id) + "/tracks?limit=100", liste => {
@@ -120,7 +117,6 @@ if (!id) {
   });
 }
 
-// --- 3. On remplit la page ---
 function remplir(a, pistes) {
   document.title = a.title + " – " + a.artist.name;
   $("titre").textContent = a.title;
@@ -157,16 +153,6 @@ function remplir(a, pistes) {
   if (idSuivant) chargerSuivant(idSuivant);
 }
 
-// --- Carte « Album suivant » (facultative) ---
-function chargerSuivant(sid) {
-  deezer("https://api.deezer.com/album/" + encodeURIComponent(sid), s => {
-    if (!s || s.error) return;
-    $("suivant-titre").textContent = s.title;
-    $("suivant-img").src = s.cover_small;
-    $("suivant").href = location.pathname + "?id=" + encodeURIComponent(sid);
-    $("suivant").hidden = false;
-  });
-}
 
 // --- Lecture : l'extrait est demandé au clic (les liens expirent) ---
 function jouer(i) {

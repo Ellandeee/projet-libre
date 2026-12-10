@@ -114,35 +114,6 @@ h1{
   color:var(--muted)
 }
 
-.next{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  background:var(--card);
-  border-radius:6px;
-  padding:10px;
-  margin-top:70px;
-  text-decoration:none;
-  color:var(--ink)
-}
-
-.next img{
-  width:44px;
-  height:44px;
-  object-fit:cover;
-  border-radius:3px
-}
-
-.next small{
-  display:block;
-  color:var(--muted);
-  font-size:10px
-}
-
-.next span{
-  margin-left:auto
-}
-
 h3{
   font-size:16px;
   margin:0 0 12px
