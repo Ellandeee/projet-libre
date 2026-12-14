@@ -4,7 +4,7 @@
    Ordre du fichier :
      VARIABLES, RESET ET BASE, puis une SECTION par bloc du HTML
      (navigation, hero, chapitres, albums, dernier-clip, pied-de-page,
-     fiche-entete, fiche-contenu, album-suivant, mini-lecteur).
+     fiche-entete, fiche-contenu, album-suivant, mini-lecteur, curseur).
 
    Version mobile : les styles de base (maquettes 390 px).
    Version ordinateur : un seul @media en bas du fichier (maquettes 1440 px).
@@ -131,6 +131,19 @@ body {
 
 
 /* ========== SECTION navigation ========== */
+
+/* Logo, liens et curseur : noir sur fond clair, blanc sur fond foncé.
+   fondSombre.js ajoute la classe « fond-sombre » sur <html>. */
+:root {
+    --contraste: var(--vinyle);
+    --contraste-inverse: var(--blanc);
+}
+
+.fond-sombre {
+    --contraste: var(--blanc);
+    --contraste-inverse: var(--vinyle);
+}
+
 header {
     position: fixed;
     top: 0;
@@ -148,7 +161,18 @@ nav {
 nav a{
     font-family: var(--police-titre);
     font-size: var(--navigation-lien);
-    color: var(--blanc);
+    color: var(--contraste);
+    transition: color 0.4s ease;
+}
+
+/* le logo est blanc : on le passe en noir sur fond clair */
+.nav__logo img {
+    filter: brightness(0);
+    transition: filter 0.4s ease;
+}
+
+.fond-sombre .nav__logo img {
+    filter: none;
 }
 
 /* ========== FIN navigation ========== */
@@ -919,6 +943,16 @@ nav a{
 /* ========== FIN mini-lecteur ========== */
 
 
+/* ========== SECTION curseur ========== */
+
+/* rond qui suit la souris : créé en JS (curseur.js), ordinateur seulement */
+.curseur {
+    display: none;
+}
+
+/* ========== FIN curseur ========== */
+
+
 /* ==========================================================================
    VERSION ORDINATEUR : un seul @media, à partir de 769 px
    (le JS considère « mobile » jusqu'à 768 px : gsap.matchMedia)
@@ -1194,6 +1228,60 @@ nav a{
     }
 
     /* ========== FIN mini-lecteur ========== */
+
+
+    /* ========== SECTION curseur ========== */
+
+    .curseur {
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 9999;
+        width: 38px;
+        height: 38px;
+        border: 3px solid var(--contraste);   /* noir ou blanc selon le fond */
+        border-radius: 50%;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 300ms ease-out, border-color 400ms ease;   /* pas sur transform : c'est GSAP qui le déplace */
+    }
+
+    .curseur.visible {
+        opacity: 1;
+    }
+
+    /* fond plein et flèche, cachés au repos */
+    .curseur::before,
+    .curseur::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        transition: transform 300ms ease-out, background-color 400ms ease;
+    }
+
+    .curseur::before {
+        background-color: var(--contraste);
+        transform: scale(0);
+    }
+
+    .curseur::after {
+        background-color: var(--contraste-inverse);
+        mask: url(../images/svg/fleche.svg) center / contain no-repeat;
+        transform: rotate(-135deg) scale(0);
+    }
+
+    /* sur un lien ou un bouton : le rond se remplit, la flèche pointe en haut à droite */
+    .curseur.actif::before {
+        transform: scale(1);
+    }
+
+    .curseur.actif::after {
+        transform: rotate(-45deg) scale(0.6);
+    }
+
+    /* ========== FIN curseur ========== */
 
 
 }

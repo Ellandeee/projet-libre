@@ -11,9 +11,11 @@ import { initChapitres } from "./chapitres.js";
 import { initAlbumsGrille } from "./albumsGrille.js";
 import { initDernierClip } from "./dernierClip.js";
 import { initPiedDePage } from "./piedDePage.js";
-// import { initFicheAlbum } from "./ficheAlbum.js";   (fichier encore vide : décommenter quand la fonction est exportée)
+import { initFicheAlbum } from "./ficheAlbum.js";
 // import { initLecteur } from "./lecteur.js";   (fichier encore vide : décommenter quand la fonction est exportée)
 import { initLogoGravite } from "./logoGravite.js";
+import { initCurseur } from "./curseur.js";
+import { initFondSombre } from "./fondSombre.js";
 
 const page = document.documentElement.classList;
 
@@ -36,4 +38,12 @@ if (page.contains("page-accueil")) {
 
 /* ---- PAGE FICHE ALBUM ---- */
 if (page.contains("page-album")) {
+    initFicheAlbum();    // infos de l'album, liste des titres, lecteur d'extraits
 }
+
+
+
+
+/* ---- TOUTES LES PAGES (en dernier : les positions dépendent de l'épingle de l'accueil) ---- */
+initCurseur();       // rond qui suit la souris (ordinateur)
+initFondSombre();    // logo, liens et curseur en noir ou en blanc selon le fond
