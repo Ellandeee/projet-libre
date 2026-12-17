@@ -24,7 +24,7 @@ Le hero, la nuit et les chapitres sont dans une même scène qui reste épinglé
 1. Le hero. À l'arrivée, le soleil se lève derrière Bruno, le titre BRUNO MARS descend à sa place et le mot « experience » s'écrit à la main. Le défilement est bloqué pendant cette courte intro. Quand on commence à descendre, le titre part vers le haut, Bruno descend et le soleil grossit jusqu'à remplir tout l'écran. Les lettres du titre sont attirées par la souris.
 2. La nuit. Un panneau noir monte d'un coup depuis le bas et recouvre le soleil.
 3. Les chapitres. Trois chapitres se suivent : « The artist », « First Step » (ses débuts à Honolulu) et « Golden Era » (24K Magic, Silk Sonic, The Romantic). Ils changent à un tiers et aux deux tiers du défilement. À chaque changement, le fond passe du noir au rouge puis au bleu, la photo se dévoile de bas en haut, le titre arrive lettre par lettre et le texte monte ligne par ligne. Une barre montre où on en est, et deux bandeaux de texte défilent en sens opposés au rythme de la molette.
-4. Les albums. Une carte blanche grandit par-dessus le dernier chapitre jusqu'à prendre tout l'écran. La grille des albums apparaît ensuite, chaque pochette se dévoilant quand elle arrive à l'écran. Au survol, la pochette zoome un peu. Un clic ouvre le lecteur Deezer de l'album dans une fenêtre, qu'on ferme avec la croix, la touche Échap ou en cliquant à côté.
+4. Les albums. Une carte blanche grandit par-dessus le dernier chapitre jusqu'à prendre tout l'écran. La grille des albums apparaît ensuite, chaque pochette se dévoilant quand elle arrive à l'écran. Au survol, la pochette zoome un peu. Un clic ouvre la fiche de l'album.
 5. Le dernier clip. La section est entièrement rouge avec « LAST CLIP » au milieu. Le clip « Dance With Me » tourne en boucle juste derrière, et la souris efface le rouge là où elle passe, comme une gomme. La vidéo ne joue que quand la section est à l'écran. Un clic ouvre le clip complet sur YouTube.
 6. Le pied de page. Les crédits apparaissent un par un et le grand logo BRUNO MARS monte à sa place pendant qu'on arrive en bas de la page. Ses lettres se déforment sous la souris, comme celles du hero. On y trouve aussi le lien vers le code sur GitHub.
 
@@ -45,12 +45,11 @@ Le site est fait en HTML, CSS et JavaScript, sans framework.
 - GSAP 3.13, chargé depuis un CDN. C'est lui qui fait toutes les animations, avec des timelines pour enchaîner les étapes.
 - ScrollTrigger, le plugin de GSAP pour le défilement. On s'en sert pour épingler la scène d'accueil, pour les animations qui suivent la molette (le hero, la carte albums, le pied de page) et pour celles qui se déclenchent à un endroit précis (les chapitres, les pochettes).
 - SplitText, un autre plugin de GSAP, qui découpe les titres des chapitres en lettres et leurs textes en lignes.
-- L'API Deezer, pour les infos des albums, la liste des titres et les extraits. On l'appelle en JSONP, avec une balise script, parce que l'API refuse les requêtes fetch venant d'un autre site (elle n'envoie pas d'en-têtes CORS). Les pochettes sont chargées directement depuis les serveurs de Deezer.
-- Le lecteur Deezer intégré (une iframe dans une balise dialog), pour écouter un album depuis la grille.
+- L'API Deezer, pour les infos des albums, la liste des titres et les extraits. On l'appelle en JSONP, avec une balise script, parce que l'API refuse les requêtes fetch venant d'un autre site (il manque l'en-tête CORS Access-Control-Allow-Origin dans ses réponses). Les pochettes sont chargées directement depuis les serveurs de Deezer.
 - Un canvas pour le dernier clip. La couche rouge est dessinée dedans, et chaque mouvement de la souris trace un trait qui efface au lieu de colorier (globalCompositeOperation = "destination-out").
 - Des SVG pour les logos et les titres. Pour l'effet du logo, le JS lit les points de chaque lettre et les rapproche de la souris.
 
-On a choisi GSAP parce que les animations CSS ne savent pas suivre la position du défilement ni garder une partie de la page fixe pendant qu'on défile. La propriété CSS animation-timeline: scroll() commence à le faire, mais elle ne marche pas encore dans tous les navigateurs. Les petites bibliothèques comme AOS font seulement apparaître des éléments quand ils arrivent à l'écran, ce qui ne suffisait pas pour la scène du hero et des chapitres. GSAP gère tout ça, et son outil matchMedia permet d'avoir des animations différentes sur téléphone et de les couper pour ceux qui ont demandé moins d'animations.
+On aurait pu faire une partie des animations en CSS. La propriété animation-timeline: scroll() suit le défilement et position: sticky garde un élément fixe à l'écran. Mais la première ne marche dans tous les grands navigateurs que depuis Firefox 159, en octobre 2026, donc pas chez ceux qui ont une version plus ancienne. Et le CSS seul ne permet pas d'enchaîner facilement une longue séquence, ni de lancer la sortie d'un chapitre puis l'entrée du suivant à un endroit précis de la page. Les petites bibliothèques comme AOS font seulement apparaître des éléments quand ils arrivent à l'écran, ce qui ne suffisait pas pour la scène du hero et des chapitres. GSAP gère tout ça, et son outil matchMedia permet d'avoir des animations différentes sur téléphone et de les couper pour ceux qui ont demandé moins d'animations.
 
 ## Arborescence
 
@@ -67,7 +66,7 @@ projet-libre/
 │   ├── hero.js                intro et ouverture du hero
 │   ├── nuit.js                le panneau noir qui monte et redescend
 │   ├── chapitres.js           les trois chapitres, la barre de progression et les bandeaux
-│   ├── albumsGrille.js        ouverture de la carte albums, grille, survol et lecteur Deezer
+│   ├── albumsGrille.js        ouverture de la carte albums, grille et survol des pochettes
 │   ├── dernierClip.js         la gomme et la lecture de la vidéo
 │   ├── piedDePage.js          apparition des crédits et du logo
 │   ├── logoGravite.js         lettres du logo attirées par la souris (hero et pied de page)
@@ -100,7 +99,7 @@ Toutes les sections ont une version pour téléphone. Sur ordinateur, les taille
 
 Sur téléphone, l'intro est plus courte, certaines animations sont plus simples et le curseur personnalisé disparaît. Dans le dernier clip, on gomme au doigt : un glissé rapide vers le haut ou le bas fait défiler la page, alors qu'un appui un peu plus long ou un glissé sur le côté gomme le rouge. Un bouton « Voir le clip » remplace le clic sur toute la section.
 
-Si quelqu'un a demandé moins d'animations dans les réglages de son appareil, les animations sont coupées et le contenu s'affiche directement. Les images ont un texte alternatif, et les éléments décoratifs (grain, curseur, bandeaux) sont cachés aux lecteurs d'écran.
+Si quelqu'un a demandé moins d'animations dans les réglages de son appareil, la plupart des animations sont coupées : le hero reste immobile, les albums et le pied de page s'affichent directement et la vidéo du dernier clip ne se lance pas. Les chapitres passent de l'un à l'autre avec un simple fondu. Les images ont un texte alternatif, et les éléments décoratifs (grain, curseur, bandeaux) sont cachés aux lecteurs d'écran.
 
 ## Crédits
 
